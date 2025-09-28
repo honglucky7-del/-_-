@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신규 입사자 온보딩 프로그램 제안</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Kakao Warm Neutrals -->
+    <!-- Application Structure Plan: The SPA is structured as an interactive journey. It begins with the proposal's rationale (Background) and core philosophy (3C Principles). A new stacked area chart is added to visualize the dynamic focus of these principles over the 12-month period, providing a strategic overview. The main section is the interactive 6-step roadmap, allowing users to explore each program milestone in detail without being overwhelmed. This click-to-reveal structure is user-friendly and enhances comprehension. The application concludes with a summary of expected outcomes, visualized with a radar chart for high impact, and success metrics. This logical flow from 'Why' to 'What' to 'How' makes the proposal compelling and easy to follow. -->
+    <!-- Visualization & Content Choices: 1. Core Principles (3C): Report Table -> Goal: Inform -> Viz: Icon-based card layout -> Justification: Visually engaging and scannable. Method: HTML/Tailwind. 2. Annual 3C Shift: User Request -> Goal: Analyze/Show Change -> Viz: Stacked Area Chart -> Justification: Effectively shows how the proportional focus of the three principles shifts over the 12-month journey. Library: Chart.js. 3. Onboarding Roadmap: Report Table -> Goal: Explore/Inform -> Viz: Interactive vertical timeline -> Interaction: Click a step button to dynamically update a central content display -> Justification: Breaks down a long program into manageable chunks. Method: JS/DOM manipulation. 4. Expected Outcomes: Report Text -> Goal: Synthesize/Impact -> Viz: Radar Chart -> Justification: Provides a powerful, data-driven visualization of the program's intended value. Library: Chart.js/Canvas. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #FEFBF6;
+            color: #4A4A4A;
+        }
+        .active-step {
+            background-color: #F7E600 !important;
+            color: #3C1E1E !important;
+            font-weight: 700;
+            transform: scale(1.05);
+        }
+        .step-button {
+            transition: all 0.3s ease;
+        }
+        .content-card {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 45vh;
+            max-height: 450px;
+        }
+        .radar-chart-container {
+             position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            height: 40vh;
+            max-height: 350px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#3C1E1E]">신규 입사자 온보딩 프로그램 제안</h1>
+            <p class="mt-4 text-xl md:text-2xl font-bold text-[#4A4A4A]">6-step으로 완성하는 당신의 성장 스토리</p>
+        </header>
+
+        <main>
+            <section id="background" class="mb-20">
+                <div class="content-card p-8 max-w-4xl mx-auto">
+                    <h2 class="text-2xl font-bold text-center mb-6 text-[#3C1E1E] flex items-center justify-center"><i class="fas fa-bullhorn mr-3 text-yellow-400"></i>제안 배경</h2>
+                    <p class="text-center text-lg mb-2 font-semibold">"'대이직의 시대', 최고의 인재를 위한 새로운 성장 방정식"</p>
+                    <p class="text-base md:text-lg text-justify leading-relaxed">
+                        이른바 '대이직의 시대' 속에서, 최고의 인재를 확보하고 유지하는 것은 기업의 핵심 경쟁력이 되었습니다. 특히 카카오엔터테인먼트와 같이 역동적으로 성장하며 다각화된 사업 구조를 가진 환경에서는, 신규 입사자가 조직에 완전히 융화되고 잠재력을 발휘하기까지 세심한 지원이 더욱 중요해졌습니다. 이에 단기 교육의 한계를 보완하고, 신규 입사자의 성공적인 안착을 지원하기 위해 입사 후 1년간의 성장 여정을 함께하는 체계적인 장기 온보딩 프로그램의 도입을 제안합니다.
+                    </p>
+                </div>
+            </section>
+            
+            <section id="principles" class="mb-20">
+                <h2 class="text-2xl font-bold text-center mb-8 text-[#3C1E1E]">온보딩 핵심 원칙: 3C</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <div class="content-card p-6 text-center">
+                        <div class="text-4xl text-yellow-400 mb-4"><i class="fas fa-hands-helping"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-[#3C1E1E]">① 연결 (Connection)</h3>
+                        <p class="text-base">동료, 리더, 그리고 회사의 비전과 연결되는 경험을 통해 심리적 안정감과 강력한 네트워크를 형성합니다.</p>
+                    </div>
+                    <div class="content-card p-6 text-center">
+                        <div class="text-4xl text-yellow-400 mb-4"><i class="fas fa-map-signs"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-[#3C1E1E]">② 맥락 (Context)</h3>
+                        <p class="text-base">비즈니스 전체 그림 속에서 자신의 역할과 일의 의미를 발견하며 직무 몰입도와 회사에 대한 자부심을 고취합니다.</p>
+                    </div>
+                    <div class="content-card p-6 text-center">
+                        <div class="text-4xl text-yellow-400 mb-4"><i class="fas fa-chart-line"></i></div>
+                        <h3 class="text-xl font-bold mb-2 text-[#3C1E1E]">③ 기여 (Contribution)</h3>
+                        <p class="text-base">입사 초기부터 작은 성공을 통해 조직의 일원으로 인정받는 경험으로 자신감과 조직 효능감을 증진합니다.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="principles-shift" class="mb-20">
+                <h2 class="text-2xl font-bold text-center mb-4 text-[#3C1E1E]">3C 원칙의 연간 변화</h2>
+                <p class="text-center text-lg text-gray-600 mb-8 max-w-3xl mx-auto">온보딩 프로그램은 12개월의 여정에 따라 3C 원칙의 비중을 전략적으로 조절합니다. 초기에는 안정적인 '연결'에 집중하고, 점차 '맥락'을 이해하며, 최종적으로는 주도적인 '기여'를 통해 성장합니다.</p>
+                <div class="content-card p-8">
+                    <div class="chart-container">
+                        <canvas id="principlesShiftChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="roadmap" class="mb-20">
+                <h2 class="text-2xl font-bold text-center mb-4 text-[#3C1E1E]">연간 온보딩 로드맵: 6-Step Premiere</h2>
+                <p class="text-center text-lg text-gray-600 mb-12 max-w-3xl mx-auto">신규 입사자는 1년간 6개의 핵심 마일스톤을 통해 성장하고, 프로그램이 없는 달에는 배운 것을 업무에 적용하고 내재화하는 '체화의 시간'을 갖습니다.</p>
+                
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div id="step-navigation" class="w-full md:w-1/3 flex md:flex-col gap-2">
+                    </div>
+                    
+                    <div id="step-content" class="w-full md:w-2/3 content-card p-8 min-h-[400px]">
+                    </div>
+                </div>
+            </section>
+
+             <section id="effects" class="mb-16">
+                <h2 class="text-2xl font-bold text-center mb-8 text-[#3C1E1E]">기대 효과 및 성공 지표</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <div class="content-card p-8">
+                        <h3 class="text-xl font-bold mb-4 text-[#3C1E1E] text-center">프로그램 기대 효과</h3>
+                        <ul class="space-y-3 list-inside list-disc text-base md:text-lg">
+                            <li>신규 입사자 조기 이탈률 감소 및 업무 몰입도 조기 확보</li>
+                            <li>'One Company' 시너지 강화</li>
+                            <li>긍정적 채용 브랜딩 구축</li>
+                        </ul>
+                         <div class="mt-6 radar-chart-container">
+                            <canvas id="effectsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="content-card p-8">
+                        <h3 class="text-xl font-bold mb-4 text-[#3C1E1E] text-center">성공 측정 지표</h3>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-gray-700">정량 지표</h4>
+                            <ul class="space-y-2 list-inside list-disc mb-6">
+                                <li>온보딩 프로그램 수료율 (목표: 95% 이상)</li>
+                                <li>신규 입사자 1년 내 퇴사율 (전년 대비 감소 목표)</li>
+                                <li>설문조사를 통한 만족도 점수 (5점 만점에 4.5점 이상)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-gray-700">정성 지표</h4>
+                            <ul class="space-y-2 list-inside list-disc">
+                                <li>신규 입사자 및 현업 관리자 대상 정기 인터뷰 피드백</li>
+                                <li>각 프로그램 결과물의 질적 수준 평가</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const onboardingData = [
+            {
+                month: "1월",
+                theme: '"제 인생 이제 시작이고, 원하는 거 다 이루면서 살 겁니다."',
+                source: "드라마 <이태원 클라쓰> 中",
+                program: "Foundation & Mentoring",
+                activities: [
+                    "<b>입사 필수 교육 진행:</b> 웰컴 기프트 제공, 회사 소개, 필수정보 교육, 복지제도 소개, IT셋업 등",
+                    "<b>팀 선배와의 1:1 매칭 및 멘토링:</b> 신규 입사자와의 공감대 형성을 고려하여 연차가 낮은 팀 선배와 매칭 진행",
+                    "업무 노하우 및 신규 입사자를 위한 꿀팁 전수"
+                ],
+                effect: "회사 생활에 대한 불안감 해소, 멘토 제도를 통한 심리적 안정감 확보"
+            },
+            {
+                month: "3월",
+                theme: '"우리가 왜 팀인지 보여주자고!"',
+                source: "웹툰 <경이로운 소문> 中",
+                program: "나의 역할 탐구하기",
+                activities: [
+                    "신규 입사자 모두 자신이 속한 팀의 중/단기 목표를 분석하고 이를 정리",
+                    "팀 내의 미팅을 통해 팀 목표 달성을 위해 신규 입사자가 어떤 강점을 발휘할 수 있고, 어떤 역할을 맡는 것이 좋을지 정의",
+                    "미팅 결과를 바탕으로, 신규 입사자 본인이 팀에 기여할 수 있는 자신의 역할을 정의하고 3가지 목표를 수립",
+                    "자신의 목표를 공유 플랫폼에 공유하여 동기들과 나눔"
+                ],
+                effect: "업무의 의미 발견, 주도적인 성장 발판 마련"
+            },
+            {
+                month: "5월",
+                theme: '"일단 저질러 봐요! 수습은 나중에 하고!"',
+                source: "웹소설 <사내맞선> 中",
+                program: "나의 첫 발걸음",
+                activities: [
+                    "3월 중에 수립한 자신의 목표 중 빠르게 시도해볼 수 있는 항목 1개 선정",
+                    "해당 목표를 달성하기 위해 이번 달에 해야 할 구체적인 액션을 3~5개 정의",
+                    "수립한 액션을 바탕으로 업무 실행",
+                    "팀 내 멘토 혹은 팀원들과 소통하며 예상되는 어려움, 필요한 도움을 공유",
+                    "5월 말에는 한 달간의 업무를 돌아보며 무엇을 달성하였고, 어떻게 일했는지 등을 공유하며 ‘나만의 일하는 방식’을 정의하여 공유 플랫폼에 게시"
+                ],
+                effect: "실무 자신감 획득, ‘실패는 배움의 과정’이라는 마인드셋 형성 가능"
+            },
+            {
+                month: "7월",
+                theme: '"더할 나위 없었다, YES!"',
+                source: "웹툰 <미생> 中",
+                program: "나의 첫 기립박수",
+                activities: [
+                    "지난 6개월 간의 성장과 기여를 신규입사자들 앞에서 공유하는 ‘성장공유회’ 진행 (5분 내외)",
+                    "거창한 결과물이 아닌, 자신만의 성공 경험과 배움을 나누는 것에 초점 (예: '제가 5월에 진행했던 OOO 미니 과제는 이렇게 성공/실패했고, 이를 통해 OOO을 배웠습니다.')",
+                    "<b>동료들의 피드백:</b> 발표를 들은 동기들이 발표자의 성장에 대해 칭찬과 격려의 피드백 제공, 구체적인 칭찬을 통해 발표자의 자부심을 높임"
+                ],
+                effect: "성취감과 자부심 형성, 동료들과의 유대감 강화(one company 의식 강화)"
+            },
+            {
+                month: "9월",
+                theme: '"돌아보면 모든 순간이 노래가 되었네"',
+                source: "페퍼톤스 (Peppertones) <긴 여행의 끝> 中",
+                program: "실패작 ZIP & 성공작 ZIP",
+                activities: [
+                    "과거 카카오엔터의 대표적인 성공 프로젝트와 의미 있는 실패/개선 사례를 담당했던 시니어급 실무자를 초빙 (3명 내외)",
+                    "단순한 성공담이 아닌, 당시의 고민, 문제 해결 과정, 그리고 실패를 통해 무엇을 배웠는지에 대한 솔직한 스토리를 공유하는 세션을 진행"
+                ],
+                effect: "간접경험을 통한 성장, 회사에 대한 이해도 향상"
+            },
+            {
+                month: "12월",
+                theme: '"당신도 할 수 있어요. 날아오르세요."',
+                source: "웹툰 <나빌레라> 中",
+                program: "우리의 이야기는 이제 시작이다",
+                activities: [
+                    "1년간의 온보딩 여정을 성공적으로 마친 것을 축하하는 ‘수료식’ 진행",
+                    "수료식에서는 1년간의 성장 과정을 담은 영상을 함께 시청하고, 각자의 가장 인상 깊었던 순간을 공유하고 동기들과의 유대감을 형성",
+                    "1년간의 온보딩 프로그램 전체에 대한 피드백 공유",
+                    "이제는 선배가 된 이들이 다음 기수 신규 입사자들의 멘토가 되어 자신의 경험과 노하우를 기꺼이 나누어 줄 것을 약속하며 마무리"
+                ],
+                effect: "‘신입사원’을 벗어나 진정한 일원으로 성장하였음을 인지"
+            }
+        ];
+
+        const stepNavigation = document.getElementById('step-navigation');
+        const stepContent = document.getElementById('step-content');
+        
+        onboardingData.forEach((step, index) => {
+            const button = document.createElement('button');
+            button.className = 'step-button w-full text-left p-4 rounded-lg bg-gray-100 hover:bg-yellow-200 focus:outline-none';
+            button.innerHTML = `<span class="font-bold text-lg">${step.month}</span>: <span class="text-gray-700">${step.program}</span>`;
+            button.onclick = () => updateContent(index);
+            stepNavigation.appendChild(button);
+        });
+
+        function updateContent(index) {
+            const step = onboardingData[index];
+            stepContent.innerHTML = `
+                <div class="animate-fade-in">
+                    <p class="text-lg md:text-xl font-bold text-gray-600 text-center italic">${step.theme}</p>
+                    <p class="text-sm text-gray-500 text-center mb-6">${step.source}</p>
+                    <h3 class="text-2xl font-extrabold mb-4 text-[#3C1E1E]">${step.month}: ${step.program}</h3>
+                    <ul class="space-y-3 list-inside mb-6">
+                        ${step.activities.map(activity => `<li class="flex items-start"><i class="fas fa-check-circle text-yellow-400 mt-1 mr-2"></i><span>${activity}</span></li>`).join('')}
+                    </ul>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg mb-2 text-yellow-800 flex items-center"><i class="fas fa-star mr-2"></i>기대 효과</h4>
+                        <p class="text-yellow-900">${step.effect}</p>
+                    </div>
+                </div>
+            `;
+            
+            const buttons = stepNavigation.querySelectorAll('button');
+            buttons.forEach((btn, btnIndex) => {
+                if(btnIndex === index) {
+                    btn.classList.add('active-step');
+                } else {
+                    btn.classList.remove('active-step');
+                }
+            });
+        }
+        
+        updateContent(0);
+
+        const principlesShiftCtx = document.getElementById('principlesShiftChart').getContext('2d');
+        const principlesShiftChart = new Chart(principlesShiftCtx, {
+            type: 'line',
+            data: {
+                labels: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
+                datasets: [{
+                    label: '연결 (Connection)',
+                    data: [70, 65, 50, 40, 30, 25, 20, 15, 10, 10, 10, 15],
+                    borderColor: '#FBBF24', // Amber 400
+                    backgroundColor: '#FEF3C7', // Amber 100
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: '맥락 (Context)',
+                    data: [25, 30, 40, 45, 45, 45, 40, 40, 45, 40, 40, 35],
+                    borderColor: '#60A5FA', // Blue 400
+                    backgroundColor: '#DBEAFE', // Blue 100
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: '기여 (Contribution)',
+                    data: [5, 5, 10, 15, 25, 30, 40, 45, 45, 50, 50, 50],
+                    borderColor: '#4ADE80', // Green 400
+                    backgroundColor: '#DCFCE7', // Green 100
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    filler: {
+                        propagate: true
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: '온보딩 기간'
+                        }
+                    },
+                    y: {
+                        stacked: true,
+                        title: {
+                            display: true,
+                            text: '원칙별 비중 (%)'
+                        },
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        });
+        
+        const effectsCtx = document.getElementById('effectsChart').getContext('2d');
+        const effectsChart = new Chart(effectsCtx, {
+            type: 'radar',
+            data: {
+                labels: ['업무 몰입도', '소속감', "'One Co.' 시너지", '조기 이탈률', '업무 생산성'],
+                datasets: [{
+                    label: '도입 전',
+                    data: [40, 50, 30, 30, 45],
+                    backgroundColor: 'rgba(156, 163, 175, 0.2)',
+                    borderColor: 'rgba(156, 163, 175, 1)',
+                    pointBackgroundColor: 'rgba(156, 163, 175, 1)',
+                }, {
+                    label: '도입 후 (목표)',
+                    data: [85, 90, 80, 10, 80],
+                    backgroundColor: 'rgba(251, 191, 36, 0.2)',
+                    borderColor: 'rgba(251, 191, 36, 1)',
+                    pointBackgroundColor: 'rgba(251, 191, 36, 1)',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: {
+                            display: true
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        pointLabels: {
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            }
+                        },
+                         ticks: {
+                            backdropColor: 'rgba(255, 255, 255, 0.75)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
